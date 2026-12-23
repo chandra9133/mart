@@ -1,0 +1,270 @@
+
+.order-history-page {
+  width: 100%;
+  min-height: 70vh;
+  padding: 50px 6%;
+  background-color: #ffffff;
+}
+
+.order-history-header {
+  margin-bottom: 30px;
+}
+
+.order-history-header h1 {
+  font-size: 30px;
+  color: #171717;
+  margin-bottom: 8px;
+}
+
+.order-history-header p {
+  font-size: 15px;
+  color: #666666;
+}
+
+.order-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.history-order-card {
+  width: 100%;
+  padding: 25px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+.history-order-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.history-order-header div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-order-header div span {
+  color: #777777;
+  font-size: 13px;
+}
+
+.history-order-header div strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.history-order-status {
+  padding: 7px 12px;
+  color: #15803d;
+  background-color: #dcfce7;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.history-order-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 18px 0;
+}
+
+.history-order-meta p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666666;
+  font-size: 13px;
+}
+
+.history-order-products {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-order-product {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.history-order-product img {
+  display: block;
+  width: 85px;
+  height: 85px;
+  min-width: 85px;
+  object-fit: contain;
+  background-color: #fafafa;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+}
+
+.history-order-product div {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-order-product h3 {
+  color: #171717;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.history-order-product p {
+  color: #777777;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.history-order-product strong {
+  color: #171717;
+  font-size: 14px;
+}
+
+.history-order-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 20px;
+}
+
+.history-order-total {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-order-total span {
+  color: #666666;
+  font-size: 14px;
+}
+
+.history-order-total strong {
+  color: #171717;
+  font-size: 19px;
+}
+
+.view-order-button {
+  min-height: 40px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f36b35;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.view-order-button:hover {
+  background-color: #dc5624;
+}
+
+.history-order-footer span {
+  color: #666666;
+  font-size: 14px;
+}
+
+.history-order-footer strong {
+  color: #171717;
+  font-size: 19px;
+}
+
+.order-history-empty {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 15px;
+  color: #777777;
+}
+
+.order-history-empty h1 {
+  color: #171717;
+  font-size: 26px;
+}
+
+.order-history-empty p {
+  font-size: 14px;
+}
+
+.order-history-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  padding: 0 25px;
+  margin-top: 10px;
+  background-color: #f36b35;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.order-history-button:hover {
+  background-color: #dc5624;
+}
+
+@media (max-width: 575px) {
+  .order-history-page {
+    padding: 35px 5%;
+  }
+
+  .order-history-header h1 {
+    font-size: 25px;
+  }
+
+  .history-order-card {
+    padding: 16px;
+  }
+
+  .history-order-header {
+    align-items: flex-start;
+  }
+
+  .history-order-status {
+    font-size: 11px;
+  }
+
+  .history-order-meta {
+    gap: 12px;
+  }
+
+  .history-order-product img {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+  }
+
+  .history-order-product h3 {
+    font-size: 13px;
+  }
+
+  .history-order-footer strong {
+    font-size: 17px;
+  }
+  .history-order-footer {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.view-order-button {
+  width: 100%;
+}
+}

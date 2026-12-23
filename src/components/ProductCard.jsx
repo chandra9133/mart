@@ -1,17 +1,19 @@
 
 import { Link } from "react-router-dom";
-import { ShoppingBag, Star } from "lucide-react";
+import { ShoppingBag, Star, Heart } from "lucide-react";
 
 import "../styles/product.css";
 import { useCart } from "../context/CartContext";
 
 const ProductCard = ({ product }) => {
-  const { addToCart } = useCart();
+  const { addToCart, toggleWishlist, isWishlisted } = useCart();
 
   const discount = Math.round(
     ((product.originalPrice - product.price) /
       product.originalPrice) * 100
   );
+
+  const wishlisted = isWishlisted(product.id);
 
   return (
     <article className="product-card">
@@ -21,6 +23,19 @@ const ProductCard = ({ product }) => {
             {product.badge}
           </span>
         )}
+
+        <button
+          className={`wishlist-button ${wishlisted ? "active" : ""}`}
+          onClick={() => toggleWishlist(product)}
+          aria-label={
+            wishlisted ? "Remove from wishlist" : "Add to wishlist"
+          }
+        >
+          <Heart
+            size={19}
+            fill={wishlisted ? "currentColor" : "none"}
+          />
+        </button>
 
         <Link
           to={`/product/${product.slug}`}

@@ -230,3 +230,42 @@
     font-size: 12px;
   }
 }
+
+.wishlist-nav-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #333333;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.wishlist-nav-button:hover {
+  color: #f36b35;
+}
+
+.wishlist-nav-button span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wishlist-nav-button small {
+  color: #777777;
+  font-size: 11px;
+}
+
+.wishlist-nav-button strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 575px) {
+  .wishlist-nav-button {
+    gap: 4px;
+  }
+
+  .wishlist-nav-button strong {
+    font-size: 11px;
+  }
+}

@@ -11,7 +11,18 @@ const products = [
     reviews: 1250,
     image: "/images/iphone-15.jpg",
     badge: "Best Seller",
-    slug: "apple-iphone-15"
+    slug: "apple-iphone-15",
+    inStock: true,
+    description:
+      "Experience smooth performance and stunning photography with the Apple iPhone 15. Its Dynamic Island, advanced camera system, and powerful A16 Bionic chip make it suitable for everyday use, entertainment, and productivity.",
+    specifications: [
+      { label: "Display", value: "6.1-inch Super Retina XDR" },
+      { label: "Processor", value: "A16 Bionic" },
+      { label: "Rear Camera", value: "48MP + 12MP" },
+      { label: "Front Camera", value: "12MP" },
+      { label: "Operating System", value: "iOS" },
+      { label: "Connectivity", value: "5G" },
+    ],
   },
   {
     id: 2,
@@ -24,7 +35,18 @@ const products = [
     reviews: 980,
     image: "/images/samsung-s24.jpg",
     badge: "Popular",
-    slug: "samsung-galaxy-s24"
+    slug: "samsung-galaxy-s24",
+    inStock: true,
+    description:
+      "The Samsung Galaxy S24 combines a premium display, powerful performance, and a versatile camera system. Designed for everyday productivity, photography, gaming, and entertainment.",
+    specifications: [
+      { label: "Display", value: "6.2-inch Dynamic AMOLED 2X" },
+      { label: "Processor", value: "Exynos 2400" },
+      { label: "Rear Camera", value: "50MP + 10MP + 12MP" },
+      { label: "Front Camera", value: "12MP" },
+      { label: "Operating System", value: "Android" },
+      { label: "Connectivity", value: "5G" },
+    ],
   },
   {
     id: 3,
@@ -37,7 +59,18 @@ const products = [
     reviews: 750,
     image: "/images/hp-pavilion.jpg",
     badge: "Limited Offer",
-    slug: "hp-pavilion-laptop"
+    slug: "hp-pavilion-laptop",
+    inStock: true,
+    description:
+      "The HP Pavilion Laptop is designed for everyday computing, study, office productivity, and entertainment. Its portable design makes it a practical choice for users who need a laptop for daily tasks.",
+    specifications: [
+      { label: "Display", value: "15.6-inch Full HD" },
+      { label: "Processor", value: "Intel Core series" },
+      { label: "Memory", value: "8GB RAM" },
+      { label: "Storage", value: "512GB SSD" },
+      { label: "Operating System", value: "Windows" },
+      { label: "Category", value: "Everyday Laptop" },
+    ],
   },
   {
     id: 4,
@@ -50,7 +83,18 @@ const products = [
     reviews: 620,
     image: "/images/sony-headphones.jpg",
     badge: "Top Rated",
-    slug: "sony-wh-1000xm5"
+    slug: "sony-wh-1000xm5",
+    inStock: true,
+    description:
+      "Enjoy immersive audio with the Sony WH-1000XM5 wireless headphones. Featuring active noise cancellation, comfortable styling, and wireless connectivity, they are designed for music, travel, and everyday listening.",
+    specifications: [
+      { label: "Type", value: "Wireless Over-Ear Headphones" },
+      { label: "Noise Cancellation", value: "Active Noise Cancellation" },
+      { label: "Connectivity", value: "Bluetooth" },
+      { label: "Battery Life", value: "Up to 30 hours" },
+      { label: "Charging", value: "USB Type-C" },
+      { label: "Microphone", value: "Built-in" },
+    ],
   },
 ];
 

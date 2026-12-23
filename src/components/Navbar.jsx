@@ -7,6 +7,8 @@ import {
   Search,
   UserRound,
   ShoppingBag,
+  Heart,
+  Package,
 } from "lucide-react";
 
 import "../styles/navbar.css";
@@ -30,12 +32,14 @@ const Navbar = () => {
     { name: "AC", path: "/category/electronics" },
   ];
 
-  const { cartItems } = useCart();
+  const { cartItems, wishlistItems } = useCart();
 
   const totalCartItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
+
+  const totalWishlistItems = wishlistItems.length;
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -74,14 +78,33 @@ const Navbar = () => {
 
         {/* Navbar Actions */}
         <div className="navbar-actions">
-          <button className="account-button">
+
+          <Link to="/signin" className="account-button">
             <UserRound size={21} />
             <span>
               <small>Welcome</small>
               <strong>Sign In</strong>
             </span>
-          </button>
+          </Link>
 
+          {/* Wishlist */}
+          <Link to="/wishlist" className="wishlist-nav-button">
+            <Heart size={21} />
+            <span>
+              <small>Saved</small>
+              <strong>Wishlist ({totalWishlistItems})</strong>
+            </span>
+          </Link>
+          {/* Order History */}
+          <Link to="/orders" className="orders-nav-button">
+            <Package size={21} />
+            <span>
+              <small>Your</small>
+              <strong>Orders</strong>
+            </span>
+          </Link>
+
+          {/* Cart */}
           <Link to="/cart" className="cart-button">
             <ShoppingBag size={22} />
             <span>
@@ -89,6 +112,7 @@ const Navbar = () => {
               <strong>Cart ({totalCartItems})</strong>
             </span>
           </Link>
+
         </div>
       </div>
 

@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useContext,
@@ -13,14 +14,39 @@ export const CartProvider = ({ children }) => {
     return savedCart ? JSON.parse(savedCart) : [];
   });
 
+  const [wishlistItems, setWishlistItems] = useState(() => {
+    const savedWishlist = localStorage.getItem("emart-wishlist");
+    return savedWishlist ? JSON.parse(savedWishlist) : [];
+  });
+
   const [latestOrder, setLatestOrder] = useState(() => {
     const savedOrder = localStorage.getItem("emart-latest-order");
     return savedOrder ? JSON.parse(savedOrder) : null;
   });
 
+  // Store all orders
+  const [orders, setOrders] = useState(() => {
+    const savedOrders = localStorage.getItem("emart-orders");
+
+    if (savedOrders) {
+      return JSON.parse(savedOrders);
+    }
+
+    const oldOrder = localStorage.getItem("emart-latest-order");
+
+    return oldOrder ? [JSON.parse(oldOrder)] : [];
+  });
+
   useEffect(() => {
     localStorage.setItem("emart-cart", JSON.stringify(cartItems));
   }, [cartItems]);
+
+  useEffect(() => {
+    localStorage.setItem(
+      "emart-wishlist",
+      JSON.stringify(wishlistItems)
+    );
+  }, [wishlistItems]);
 
   useEffect(() => {
     if (latestOrder) {
@@ -30,6 +56,10 @@ export const CartProvider = ({ children }) => {
       );
     }
   }, [latestOrder]);
+
+  useEffect(() => {
+    localStorage.setItem("emart-orders", JSON.stringify(orders));
+  }, [orders]);
 
   const addToCart = (product) => {
     setCartItems((previousItems) => {
@@ -74,6 +104,28 @@ export const CartProvider = ({ children }) => {
     );
   };
 
+  const toggleWishlist = (product) => {
+    setWishlistItems((previousItems) => {
+      const alreadyExists = previousItems.some(
+        (item) => item.id === product.id
+      );
+
+      if (alreadyExists) {
+        return previousItems.filter(
+          (item) => item.id !== product.id
+        );
+      }
+
+      return [...previousItems, product];
+    });
+  };
+
+  const isWishlisted = (productId) => {
+    return wishlistItems.some(
+      (item) => item.id === productId
+    );
+  };
+
   const placeOrder = (customerDetails) => {
     if (cartItems.length === 0) {
       return null;
@@ -95,6 +147,13 @@ export const CartProvider = ({ children }) => {
     };
 
     setLatestOrder(order);
+
+    // Add new order without deleting previous orders
+    setOrders((previousOrders) => [
+      order,
+      ...previousOrders,
+    ]);
+
     setCartItems([]);
 
     return order;
@@ -104,10 +163,14 @@ export const CartProvider = ({ children }) => {
     <CartContext.Provider
       value={{
         cartItems,
+        wishlistItems,
         latestOrder,
+        orders,
         addToCart,
         removeFromCart,
         updateQuantity,
+        toggleWishlist,
+        isWishlisted,
         placeOrder,
       }}
     >
