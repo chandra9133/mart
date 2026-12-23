@@ -1,0 +1,126 @@
+
+/* =================================
+   CATEGORY SECTION
+================================= */
+
+.category-section {
+  width: 100%;
+  padding: 65px 8%;
+  background-color: #ffffff;
+}
+
+/* Section Heading */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.section-label {
+  margin-bottom: 8px;
+  color: #f36b35;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  color: #171717;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+/* Category Grid */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+/* Category Card */
+
+.category-card {
+  min-height: 150px;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background-color: #fafafa;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  border-color: #f36b35;
+}
+
+.category-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 50%;
+  font-size: 28px;
+}
+
+.category-card h3 {
+  color: #333333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 900px) {
+  .category-section {
+    padding: 50px 5%;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+}
+
+@media screen and (max-width: 575px) {
+  .category-section {
+    padding: 40px 20px;
+  }
+
+  .section-heading h2 {
+    font-size: 23px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .category-card {
+    min-height: 130px;
+    padding: 18px 10px;
+  }
+
+  .category-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  .category-card h3 {
+    font-size: 13px;
+  }
+}

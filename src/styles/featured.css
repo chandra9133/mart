@@ -1,0 +1,48 @@
+
+/* =================================
+   FEATURED PRODUCTS SECTION
+================================= */
+
+.featured-products {
+  width: 100%;
+  padding: 65px 8%;
+  background-color: #ffffff;
+}
+
+.featured-products .section-heading {
+  margin-bottom: 30px;
+}
+
+/* Product Grid */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 1000px) {
+  .featured-products {
+    padding: 50px 5%;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media screen and (max-width: 575px) {
+  .featured-products {
+    padding: 40px 20px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
